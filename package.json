@@ -1,0 +1,58 @@
+{
+	"name": "@timio23/directus-operation-base64",
+	"description": "Encode or Decode strings with base64 in Directus Flows",
+	"icon": "code_blocks",
+	"version": "1.0.0",
+	"author": "Tim Butterfield",
+	"contributors": [
+		{
+			"name": "Tim Butterfield",
+			"email": "tim.butterfield@me.com",
+			"url": "https://www.npmjs.com/~timio23"
+		}
+	],
+	"keywords": [
+		"directus",
+		"directus-extension",
+		"directus-extension-operation",
+		"base64",
+		"encode",
+		"decode"
+	],
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/timio23/directus-operation-base64.git"
+	},
+	"bugs": {
+		"url": "https://github.com/timio23/directus-operation-base64/issues"
+	},
+	"homepage": "https://github.com/timio23/directus-operation-base64",
+	"directus:extension": {
+		"type": "operation",
+		"path": {
+			"app": "dist/app.js",
+			"api": "dist/api.js"
+		},
+		"source": {
+			"app": "src/app.ts",
+			"api": "src/api.ts"
+		},
+		"host": "^11.0.0"
+	},
+	"scripts": {
+		"build": "directus-extension build",
+		"dev": "directus-extension build -w --no-minify",
+		"link": "directus-extension link",
+		"validate": "directus-extension validate"
+	},
+	"devDependencies": {
+		"@directus/extensions-sdk": "17.0.5",
+		"@types/node": "^25.2.0",
+		"typescript": "^5.9.3",
+		"vue": "^3.5.27"
+	}
+}
