@@ -13,8 +13,12 @@ export default defineOperationApi<Options>({
 		});
 		const content = typeof payload === "object" || Array.isArray(payload) ? JSON.stringify(payload) : String(payload);
 		const decode = option === 'decode';
-		return decode
-			? Buffer.from(content, 'base64')
-			: Buffer.from(content).toString("base64");
+		try {
+			return decode
+				? Buffer.from(content, 'base64')
+				: Buffer.from(content).toString("base64");
+		} catch(error){
+			throw({ error });
+		}
 	},
 });
